@@ -2,182 +2,290 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Du Lịch An Giang - Đăng Ký Hướng Dẫn Viên</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá An Giang - Trang Chủ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f4f8f6;
+            color: #2b2d42;
+            line-height: 1.7;
+        }
+
+        /* Thanh điều hướng & Đồng hồ */
+        header {
+            background: rgba(20, 54, 39, 0.95);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #d8f3dc;
+            text-transform: uppercase;
+        }
+        .live-clock {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #95d5b2;
+            border: 1px solid rgba(149, 213, 178, 0.3);
+        }
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+        nav a {
+            color: #f1faee;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        nav a:hover, nav a.active {
+            color: #74c69d;
+        }
+
+        /* Banner chính có hình ảnh */
+        .hero {
+            background: linear-gradient(rgba(15, 38, 28, 0.5), rgba(15, 38, 28, 0.7)), 
+                        url('https://unsplash.com') center/cover no-repeat;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 28px;
+            color: #e8f5e9;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            color: white;
+            padding: 13px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(45, 106, 79, 0.4);
+            transition: transform 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Phần giới thiệu An Giang (Độ dài vừa phải) */
+        .about-section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        .about-text h2 {
+            color: #1b4332;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+        .about-text p {
+            color: #444;
+            margin-bottom: 12px;
+            font-size: 16px;
+            text-align: justify;
+        }
+        .about-img img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Điểm đến nổi bật */
+        .section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            color: #1b4332;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-body h3 {
+            color: #1b4332;
+            margin-bottom: 8px;
+        }
+        .card-body p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .card-body a {
+            color: #2d6a4f;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .card-body a:hover {
+            text-decoration: underline;
+        }
+
+        /* Chân trang */
+        footer {
+            background: #143627;
+            color: #d8f3dc;
+            text-align: center;
+            padding: 22px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
-    <div id="dau-trang" class="phan-dau">
-        <h1>KHÁM PHÁ DU LỊCH AN GIANG</h1>
-        <p><em>Dịch vụ kết nối hướng dẫn viên địa phương vùng Thất Sơn</em></p>
-        <p><a href="#dang-ky" class="nut-bam">Đăng Ký Hướng Dẫn Viên Ngay</a></p>
-    </div>
-
-    <div class="menu">
-        <a href="#gioi-thieu">Giới Thiệu</a> |
-        <a href="#diem-den">Điểm Du Lịch</a> |
-        <a href="#bang-gia">Bảng Giá HDV</a> |
-        <a href="#ban-do">Bản Đồ</a> |
-        <a href="#dang-ky">Đăng Ký Ngay</a>
-    </div>
-
-    <div class="noi-dung">
-        <div id="gioi-thieu" class="khung-muc">
-            <h2>1. Giới Thiệu Dịch Vụ Hướng Dẫn Viên Bản Địa</h2>
-            <p><strong>An Giang</strong> là vùng đất nổi tiếng với vẻ đẹp sông nước mùa nước nổi và văn hóa đặc sắc của các dân tộc <em>Kinh, Khmer, Chăm, Hoa</em>.</p>
-            <p>Lợi ích khi đặt hướng dẫn viên địa phương bên chúng tôi:</p>
-            <ul>
-                <li><strong>Am hiểu địa phương:</strong> Dẫn đường tận tình, giới thiệu đúng các quán ăn đặc sản ngon.</li>
-                <li><strong>Lịch trình linh hoạt:</strong> Sắp xếp thời gian tham quan phù hợp với nhu cầu của đoàn.</li>
-                <li><strong>Chi phí minh bạch:</strong> Giá thuê rõ ràng, hỗ trợ chụp ảnh và đặt phương tiện di chuyển.</li>
-            </ul>
+    <!-- Thanh điều hướng & Thời gian -->
+    <header>
+        <div class="brand-box">
+            <div class="logo">Khám Phá An Giang</div>
+            <div class="live-clock" id="clock">Đang tải thời gian...</div>
         </div>
+        <nav>
+            <a href="index.html" class="active">Trang chủ</a>
+            <a href="that-son.html">Thất Sơn Bảy Núi</a>
+            <a href="#gioi-thieu">Giới thiệu</a>
+            <a href="#diem-den">Điểm đến</a>
+        </nav>
+    </header>
 
-        <div id="diem-den" class="khung-muc">
-            <h2>2. Các Khu Du Lịch Nổi Bật (Bấm Vào Ảnh Để Xem Chi Tiết)</h2>
-            <p>Mời bạn bấm vào hình ảnh hoặc tên địa điểm bên dưới để xem thêm nhiều ảnh và video thực tế:</p>
+    <!-- Banner chính -->
+    <section class="hero">
+        <h1>Vùng Đất An Giang Kỳ Vĩ</h1>
+        <p>Nơi giao thoa giữa sông nước hiền hòa, núi non trùng điệp vùng Thất Sơn và những nét văn hóa đặc trưng miền Tây Nam Bộ.</p>
+        <a href="that-son.html" class="btn-primary">Khám Phá Thất Sơn Bảy Núi &rarr;</a>
+    </section>
+
+    <!-- Phần Giới Thiệu Tổng Quan (Vừa đủ, súc tích) -->
+    <section id="gioi-thieu" class="about-section">
+        <div class="about-text">
+            <h2>An Giang Có Gì Đặc Biệt?</h2>
+            <p><strong>An Giang</strong> là tỉnh đầu nguồn sông Cửu Long, nằm ở vùng Tây Nam Bộ với vị trí giáp biên giới Campuchia. Khác với vẻ bằng phẳng quen thuộc của miền Tây, An Giang sở hữu địa hình độc đáo vừa có đồng bằng trù phú, vừa có những dãy núi cao kỳ vĩ.</p>
+            <p>Nơi đây nổi tiếng với quần thể <strong>Thất Sơn Bảy Núi</strong> huyền bí, rừng tràm xanh ngát mùa nước nổi cùng sự giao thoa văn hóa đặc sắc của bốn dân tộc Kinh, Khmer, Chăm và Hoa, tạo nên sức hút khó quên cho bất kỳ ai ghé thăm.</p>
+        </div>
+        <div class="about-img">
+            <!-- Bạn có thể thay ảnh phong cảnh An Giang của mình vào đây -->
+            <img src="https://unsplash.com" alt="Cảnh đẹp An Giang">
+        </div>
+    </section>
+
+    <!-- Các điểm đến tiêu biểu -->
+    <section id="diem-den" class="section">
+        <h2 class="section-title">Điểm Đến Nổi Bật</h2>
+        <div class="grid-cards">
             
-            <table class="bang-anh">
-                <tr>
-                    <td>
-                        <a href="tra-su.html">
-                            <img src="https://unsplash.com" alt="Rừng tràm Trà Sư">
-                            <br><strong>1. Châu Đốc – Rừng Tràm Trà Sư</strong>
-                        </a>
-                        <p>Viếng Miếu Bà Chúa Xứ và đi xuồng xuyên rừng tràm xanh mát.</p>
-                    </td>
-                    <td>
-                        <a href="ta-pa.html">
-                            <img src="https://unsplash.com" alt="Hồ Tà Pạ Tri Tôn">
-                            <br><strong>2. Tri Tôn – Hồ Tà Pạ & Núi Cấm</strong>
-                        </a>
-                        <p>Tham quan hồ nước xanh ngọc bích và khám phá vùng Bảy Núi.</p>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <a href="cho-noi.html">
-                            <img src="https://unsplash.com" alt="Chợ nổi Long Xuyên">
-                            <br><strong>3. Long Xuyên – Chợ Nổi & Làng Chăm</strong>
-                        </a>
-                        <p>Trải nghiệm văn hóa sông nước và thưởng thức bún cá Long Xuyên.</p>
-                    </td>
-                    <td>
-                        <a href="thoai-son.html">
-                            <img src="https://unsplash.com" alt="Núi Sập Thoại Sơn">
-                            <br><strong>4. Thoại Sơn – Hồ Ông Thoại & Óc Eo</strong>
-                        </a>
-                        <p>Ngắm cảnh non nước Núi Sập và tìm hiểu di tích văn hóa cổ.</p>
-                    </td>
-                </tr>
-            </table>
+            <div class="card">
+                <img src="https://unsplash.com" alt="Thất Sơn Bảy Núi">
+                <div class="card-body">
+                    <h3>Thất Sơn Bảy Núi</h3>
+                    <p>Quần thể núi non hùng vĩ tại Tri Tôn và Tịnh Biên với khí hậu mát mẻ và cảnh sắc săn mây tuyệt đẹp.</p>
+                    <a href="that-son.html">Xem chi tiết 6 ngọn núi &rarr;</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://unsplash.com" alt="Rừng Tràm Trà Sư">
+                <div class="card-body">
+                    <h3>Rừng Tràm Trà Sư</h3>
+                    <p>Khu rừng ngập nước tiêu biểu với thảm bèo xanh mướt trải dài, ngôi nhà chung của nhiều loài chim quý.</p>
+                    <a href="#gioi-thieu">Tìm hiểu thêm &rarr;</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://unsplash.com" alt="Hồ Tà Pạ">
+                <div class="card-body">
+                    <h3>Hồ Tà Pạ & Cánh Đồng</h3>
+                    <p>Hồ nước xanh ngọc bích nằm giữa vách đá hùng vĩ ngay dưới chân núi Cô Tô, điểm check-in cực đẹp.</p>
+                    <a href="that-son.html">Khám phá vùng núi &rarr;</a>
+                </div>
+            </div>
+
         </div>
+    </section>
 
-        <div id="bang-gia" class="khung-muc">
-            <h2>3. Danh Sách Hướng Dẫn Viên & Bảng Giá</h2>
-            <table class="bang-du-lieu">
-                <tr>
-                    <th>Mã HDV</th>
-                    <th>Họ và Tên</th>
-                    <th>Khu Vực Sở Trường</th>
-                    <th>Ngoại Ngữ</th>
-                    <th>Giá Thuê / Ngày</th>
-                </tr>
-                <tr>
-                    <td>AG01</td>
-                    <td>Nguyễn Văn An</td>
-                    <td>Châu Đốc – Rừng tràm Trà Sư</td>
-                    <td>Tiếng Anh</td>
-                    <td>500.000 VNĐ</td>
-                </tr>
-                <tr>
-                    <td>AG02</td>
-                    <td>Neáng Sóc Kha</td>
-                    <td>Tri Tôn – Hồ Tà Pạ – Núi Cấm</td>
-                    <td>Tiếng Khmer</td>
-                    <td>550.000 VNĐ</td>
-                </tr>
-                <tr>
-                    <td>AG03</td>
-                    <td>Trần Thị Minh Thư</td>
-                    <td>Long Xuyên – Chợ nổi – Thoại Sơn</td>
-                    <td>Tiếng Anh, Hoa</td>
-                    <td>500.000 VNĐ</td>
-                </tr>
-            </table>
-        </div>
+    <!-- Chân trang -->
+    <footer>
+        <p>&copy; 2026 Khám Phá An Giang - Du Lịch Miền Tây Nam Bộ.</p>
+    </footer>
 
-        <div id="ban-do" class="khung-muc">
-            <h2>4. Bản Đồ Khu Vực Du Lịch An Giang</h2>
-            <iframe src="https://openstreetmap.org" width="100%" height="300"></iframe>
-        </div>
-
-        <div id="dang-ky" class="khung-muc">
-            <h2>5. Biểu Mẫu Đăng Ký Hướng Dẫn Viên</h2>
-            <form action="#" method="post">
-                <p>
-                    <label for="hoten"><strong>Họ và tên khách hàng:</strong></label><br>
-                    <input type="text" id="hoten" name="hoten" placeholder="Nhập họ và tên của bạn" required>
-                </p>
-
-                <p>
-                    <label for="sdt"><strong>Số điện thoại liên hệ:</strong></label><br>
-                    <input type="tel" id="sdt" name="sdt" placeholder="Nhập số điện thoại hoặc Zalo" required>
-                </p>
-
-                <p>
-                    <label for="ngaydi"><strong>Ngày khởi hành dự kiến:</strong></label><br>
-                    <input type="date" id="ngaydi" name="ngaydi" required>
-                </p>
-
-                <p>
-                    <label for="sokhach"><strong>Số lượng người tham gia:</strong></label><br>
-                    <input type="number" id="sokhach" name="sokhach" min="1" max="50" value="2">
-                </p>
-
-                <p>
-                    <label for="tuyen"><strong>Chọn tuyến du lịch muốn đi:</strong></label><br>
-                    <select id="tuyen" name="tuyen">
-                        <option value="trasu">Tuyến 1: Châu Đốc – Rừng tràm Trà Sư</option>
-                        <option value="tapa">Tuyến 2: Tri Tôn – Hồ Tà Pạ – Núi Cấm</option>
-                        <option value="chonoi">Tuyến 3: Long Xuyên – Chợ nổi – Làng Chăm</option>
-                        <option value="thoaison">Tuyến 4: Thoại Sơn – Hồ Ông Thoại – Óc Eo</option>
-                    </select>
-                </p>
-
-                <p>
-                    <strong>Phương tiện di chuyển:</strong><br>
-                    <input type="radio" id="xemay" name="phuongtien" value="xemay" checked>
-                    <label for="xemay">Xe máy cùng hướng dẫn viên</label><br>
-                    <input type="radio" id="oto" name="phuongtien" value="oto">
-                    <label for="oto">Xe ô tô / Xe du lịch</label>
-                </p>
-
-                <p>
-                    <strong>Dịch vụ hỗ trợ thêm:</strong><br>
-                    <input type="checkbox" id="chupanh" name="dichvu" value="chupanh">
-                    <label for="chupanh">Hỗ trợ chụp ảnh lưu niệm</label><br>
-                    <input type="checkbox" id="amthuc" name="dichvu" value="amthuc">
-                    <label for="amthuc">Dẫn đi thưởng thức đặc sản địa phương</label>
-                </p>
-
-                <p>
-                    <label for="ghichu"><strong>Ghi chú yêu cầu thêm:</strong></label><br>
-                    <textarea id="ghichu" name="ghichu" rows="4" placeholder="Nhập mã HDV muốn chọn hoặc yêu cầu riêng..."></textarea>
-                </p>
-
-                <p>
-                    <button type="submit" id="nut-gui">Gửi Đăng Ký</button>
-                    <button type="reset" class="nut-nhap-lai">Nhập Lại</button>
-                </p>
-            </form>
-        </div>
-    </div>
-
-    <div class="phan-cuoi">
-        <p><strong>Website Du Lịch An Giang & Đặt Hướng Dẫn Viên Bản Địa</strong></p>
-        <p>Liên hệ hỗ trợ: 0909.123.456 | <a href="#dau-trang">Quay lại đầu trang</a></p>
-    </div>
+    <!-- Đồng hồ thời gian thực -->
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const options = { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('clock').innerText = "🕒 " + now.toLocaleDateString('vi-VN', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
 
 </body>
 </html>
