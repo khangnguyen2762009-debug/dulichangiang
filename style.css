@@ -1,0 +1,155 @@
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222222;
+    background-color: #eef5ee;
+    margin: 0;
+    padding: 0;
+}
+
+.phan-dau {
+    background-color: #1b5e20;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.phan-dau h1 {
+    color: #ffeb3b;
+    margin-top: 0;
+}
+
+.menu {
+    background-color: #2e7d32;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+.menu a:hover {
+    color: #ffeb3b;
+    text-decoration: underline;
+}
+
+.noi-dung {
+    width: 900px;
+    margin: 20px auto;
+}
+
+.khung-muc {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #1b5e20;
+    border-bottom: 2px solid #81c784;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+.bang-anh {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bang-anh td {
+    width: 50%;
+    border: 1px solid #dddddd;
+    padding: 12px;
+    text-align: center;
+    vertical-align: top;
+}
+
+.bang-anh img {
+    width: 100%;
+    height: 200px;
+}
+
+.bang-anh a {
+    color: #1b5e20;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.bang-anh a:hover {
+    color: #e65100;
+    text-decoration: underline;
+}
+
+.bang-du-lieu {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bang-du-lieu th, .bang-du-lieu td {
+    border: 1px solid #999999;
+    padding: 10px;
+    text-align: left;
+}
+
+.bang-du-lieu th {
+    background-color: #c8e6c9;
+    color: #1b5e20;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 95%;
+    padding: 8px;
+    border: 1px solid #999999;
+    margin-top: 4px;
+}
+
+.nut-bam {
+    background-color: #ff9800;
+    color: #000000;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 1px solid #e65100;
+}
+
+#nut-gui {
+    background-color: #e65100;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 10px 24px;
+    border: none;
+    font-size: 16px;
+}
+
+.nut-nhap-lai {
+    background-color: #e0e0e0;
+    color: #000000;
+    padding: 10px 20px;
+    border: 1px solid #bdbdbd;
+    font-size: 16px;
+}
+
+.phan-cuoi {
+    background-color: #1b5e20;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.phan-cuoi a {
+    color: #ffeb3b;
+    text-decoration: none;
+}
